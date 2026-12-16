@@ -1,0 +1,43 @@
+exp_name: eval_lm_extra
+lm_checkpoint: checkpoints/finetuned/extra.pt
+codec_checkpoint: checkpoints/cardiocodec/large.pt
+data:
+  format: sharded
+  parts_path: data/pulsedb10s
+  split_path: data/pulsedb10s/dataset_shards_BP_minmax.npz
+  signal_length: 1250
+  sampling_rate_hz: 125
+  split_key: test_indices
+tasks:
+  denoise_snr_db: 15.0
+  impute_fraction: 0.3
+  impute_fill: -1.0
+  continuation_prefix_token_range:
+  - 25
+  - 100
+evaluation:
+  tasks:
+  - continue
+  condition_counts:
+  - 1
+  - 2
+  - 3
+  continuation_prefix_tokens:
+  - 25
+  - 50
+  - 75
+  - 100
+  device: cuda
+  batch_size: 16
+  num_workers: 4
+  seed: 42
+  max_shift_samples: 0
+  max_samples: 20000
+  log_every_batches: 100
+  distributed_timeout_minutes: 30
+  decoding: mean50
+  protocol: generation
+  random_subset: true
+  draw_batch: 50
+output:
+  dir: runs/extra/eval_lm

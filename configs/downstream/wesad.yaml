@@ -1,0 +1,16 @@
+prepare:
+  data: data/raw/WESAD
+  output: data/wesad
+  workers: 2
+  seed: 42
+evaluate:
+  data: data/wesad
+  output: results/wesad
+  checkpoints: checkpoints
+  model: large
+  device: cuda
+  draws: 50
+  draw_batch: 5
+  batch_size: 24
+  workers: 4
+  seed: 42

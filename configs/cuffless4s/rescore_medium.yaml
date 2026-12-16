@@ -1,0 +1,6 @@
+predictions_dir: runs/medium/eval_lm
+evaluation:
+  max_shift_samples: 10
+  protocol: full_segment
+output:
+  dir: runs/medium/rescore

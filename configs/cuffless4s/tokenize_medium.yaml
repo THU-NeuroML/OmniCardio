@@ -1,0 +1,17 @@
+exp_name: tokenize_medium
+codec_checkpoint: checkpoints/cardiocodec/medium.pt
+data:
+  format: npy
+  signal_path: data/cuffless4s/Final_sig_combined.npy
+  split_path: data/cuffless4s/split.npz
+  signal_length: 500
+  sampling_rate_hz: 125
+inference:
+  batch_size: 64
+  num_workers: 4
+  device: cuda
+  split_key: all
+  max_samples: null
+  log_every_batches: 100
+output:
+  path: runs/medium/tokens.pt

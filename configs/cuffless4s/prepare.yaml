@@ -1,0 +1,10 @@
+data:
+  format: npy
+  signal_path: data/cuffless4s/Final_sig_combined.npy
+  split_path: data/cuffless4s/split.npz
+  signal_length: 500
+  sampling_rate_hz: 125
+split:
+  validation_size: 20000
+  test_size: 20000
+  seed: 42

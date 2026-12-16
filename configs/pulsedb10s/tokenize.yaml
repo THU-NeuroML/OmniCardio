@@ -1,0 +1,17 @@
+exp_name: tokenize_large
+codec_checkpoint: checkpoints/cardiocodec/large.pt
+data:
+  format: sharded
+  parts_path: data/pulsedb10s
+  split_path: data/pulsedb10s/dataset_shards_BP_minmax.npz
+  signal_length: 1250
+  sampling_rate_hz: 125
+inference:
+  batch_size: 64
+  num_workers: 4
+  device: cuda
+  split_key: all
+  max_samples: null
+  log_every_batches: 100
+output:
+  path: runs/large/tokens.pt

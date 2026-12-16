@@ -1,0 +1,25 @@
+4s:
+  models: [small, medium]
+  draws: 50
+  tasks: [denoise, impute]
+  seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  batch_size: 32
+  epochs: 100
+  patience: 10
+  lr: 1.0e-5
+10s:
+  models: [large]
+  draws: 50
+  tasks: [denoise]
+  seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  batch_size: 32
+  epochs: 100
+  patience: 10
+  lr: 1.0e-5
+12lead:
+  draws: 1
+  seeds: [42, 43, 44]
+  batch_size: 128
+  epochs: 50
+  lr: 0.001
+  weight_decay: 0.0001

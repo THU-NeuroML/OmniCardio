@@ -1,0 +1,69 @@
+exp_name: lm_extra
+resume: null
+init_checkpoint: checkpoints/cardiolm/large.pt
+codec_checkpoint: checkpoints/cardiocodec/large.pt
+data:
+  format: sharded
+  parts_path: data/pulsedb10s
+  split_path: data/pulsedb10s/dataset_shards_BP_minmax.npz
+  signal_length: 1250
+  sampling_rate_hz: 125
+tasks:
+  denoise_snr_db: 15.0
+  impute_fraction: 0.3
+  impute_fill: -1.0
+  continuation_prefix_token_range:
+  - 25
+  - 100
+curriculum:
+- epochs: 10
+  condition_probs:
+  - 1.0
+  - 0.0
+  - 0.0
+  continuation_prob: 1.0
+- epochs: 10
+  condition_probs:
+  - 0.5
+  - 0.5
+  - 0.0
+  continuation_prob: 1.0
+- epochs: 10
+  condition_probs:
+  - 0.25
+  - 0.25
+  - 0.5
+  continuation_prob: 1.0
+- epochs: 10
+  condition_probs:
+  - 0.3333333333333333
+  - 0.3333333333333333
+  - 0.3333333333333333
+  continuation_prob: 1.0
+model:
+  num_modalities: 3
+  num_tasks: 4
+  num_codebooks: 1
+  codebook_size: 64
+  d_model: 512
+  nhead: 8
+  global_layers: 12
+  local_layers: 0
+  mlp_ratio: 4.0
+  dropout: 0.1
+training:
+  use_bf16: true
+  batch_size: 128
+  num_workers: 4
+  num_epochs: 40
+  validation_samples_per_epoch: 20000
+  lr: 0.0001
+  lr_min: 1.0e-06
+  weight_decay: 1.0e-05
+  seed: 42
+  distributed_timeout_minutes: 120
+output:
+  dir: runs/extra/lm
+  checkpoint_subdir: checkpoints
+  checkpoint_save_interval: 5
+  log_every_steps: 100

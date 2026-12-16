@@ -1,0 +1,22 @@
+prepare:
+  data: data/raw/mimic_perform_af
+  output: data/mimic_perform_af
+  workers: 4
+  seed: 42
+  folds: configs/downstream/af_folds.json
+fit:
+  data: data/mimic_perform_af
+  output: results/mimic_perform_af/heads
+  workers: 4
+evaluate:
+  data: data/mimic_perform_af
+  output: results/mimic_perform_af
+  checkpoints: checkpoints
+  heads: null
+  model: large
+  device: cuda
+  draws: 50
+  draw_batch: 5
+  batch_size: 32
+  workers: 4
+  seed: 42

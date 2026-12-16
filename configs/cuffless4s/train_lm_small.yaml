@@ -1,0 +1,59 @@
+exp_name: lm_small
+resume: null
+codec_checkpoint: checkpoints/cardiocodec/small.pt
+data:
+  format: npy
+  signal_path: data/cuffless4s/Final_sig_combined.npy
+  split_path: data/cuffless4s/split.npz
+  signal_length: 500
+  sampling_rate_hz: 125
+tasks:
+  denoise_snr_db: 15.0
+  impute_fraction: 0.3
+  impute_fill: -1.0
+curriculum:
+- epochs: 201
+  condition_probs:
+  - 1.0
+  - 0.0
+  - 0.0
+- epochs: 200
+  condition_probs:
+  - 0.5
+  - 0.5
+  - 0.0
+- epochs: 200
+  condition_probs:
+  - 0.25
+  - 0.25
+  - 0.5
+- epochs: 199
+  condition_probs:
+  - 0.3333333333333333
+  - 0.3333333333333333
+  - 0.3333333333333333
+model:
+  num_modalities: 3
+  num_tasks: 3
+  num_codebooks: 1
+  codebook_size: 64
+  d_model: 288
+  nhead: 8
+  global_layers: 6
+  local_layers: 0
+  mlp_ratio: 4.0
+  dropout: 0.1
+training:
+  use_bf16: false
+  batch_size: 32
+  num_workers: 4
+  num_epochs: 800
+  lr: 0.0001
+  lr_min: 1.0e-06
+  weight_decay: 1.0e-05
+  seed: 42
+  distributed_timeout_minutes: 120
+output:
+  dir: runs/small/lm
+  checkpoint_subdir: checkpoints
+  checkpoint_save_interval: 25

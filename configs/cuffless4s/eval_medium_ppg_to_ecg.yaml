@@ -1,0 +1,35 @@
+exp_name: eval_medium_ppg_to_ecg
+lm_checkpoint: checkpoints/finetuned/medium_ppg_to_ecg.pt
+codec_checkpoint: checkpoints/cardiocodec/medium.pt
+data:
+  format: npy
+  signal_path: data/cuffless4s/Final_sig_combined.npy
+  split_path: data/cuffless4s/split.npz
+  signal_length: 500
+  sampling_rate_hz: 125
+  split_key: test_indices
+tasks:
+  denoise_snr_db: 15.0
+  impute_fraction: 0.3
+  impute_fill: -1.0
+evaluation:
+  condition_counts:
+  - 1
+  - 2
+  - 3
+  device: cuda
+  batch_size: 16
+  num_workers: 4
+  seed: 42
+  max_shift_samples: 10
+  max_samples: null
+  log_every_batches: 100
+  distributed_timeout_minutes: 30
+  decoding: mean50
+  protocol: generation
+  model_size: medium
+  routes:
+  - translate_ppg_to_ecg
+  draw_batch: 10
+output:
+  dir: runs/medium_ppg_to_ecg/mean50

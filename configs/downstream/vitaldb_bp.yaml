@@ -1,0 +1,23 @@
+prepare:
+  data: data/raw/PulseDB/VitalDB
+  output: data/vitaldb_bp
+  count: 20000
+  workers: 4
+  seed: 42
+population:
+  data: data/pulsedb10s
+  output: data/vitaldb_bp
+  workers: 4
+evaluate:
+  data: data/vitaldb_bp
+  output: results/vitaldb_bp
+  checkpoints: checkpoints
+  model: extra
+  device: cuda
+  draws: 50
+  draw_batch: 5
+  batch_size: 16
+  workers: 4
+  seed: 42
+  # Mean SBP, DBP and MAP (mmHg) on the original PulseDB-MIMIC training split.
+  population_mean: [123.57590959014425, 60.24059783036368, 82.91356330105344]

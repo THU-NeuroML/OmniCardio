@@ -1,0 +1,113 @@
+{
+  "format_version": 1,
+  "sampling_rate_hz": 125,
+  "files": {
+    "cardiocodec/large.pt": {
+      "size": 14548251,
+      "sha256": "12285e0f71724ba249587f0361075ae7a37ce26b615bdc2489974fe60f301854",
+      "tensor_count": 114
+    },
+    "cardiocodec/medium.pt": {
+      "size": 13884699,
+      "sha256": "917e785fafa8ba4cccd7f02799a56c3076f590c1e9a23c899f35415d44b3ae61",
+      "tensor_count": 114
+    },
+    "cardiocodec/small.pt": {
+      "size": 13884699,
+      "sha256": "8f634a34c7e933996f969dcae662dcd937f28294ac41634d2375d4b249ec900f",
+      "tensor_count": 114
+    },
+    "cardiolm/large.pt": {
+      "size": 151698581,
+      "sha256": "80fd0ae2bedf8e44515cfae7d3f5680ed129e88f31566d48b2654c82fd9c1502",
+      "tensor_count": 245
+    },
+    "cardiolm/medium.pt": {
+      "size": 88608669,
+      "sha256": "0fa6f6e96e491dbe27785b4c081a6d673d9366a292ef8f26c968ecb2bb185760",
+      "tensor_count": 145
+    },
+    "cardiolm/small.pt": {
+      "size": 24185349,
+      "sha256": "6bce1a4e7f94d724ab3aaac76ea30b37540deb710765d4e6c6930b082835e246",
+      "tensor_count": 125
+    },
+    "finetuned/12lead.pt": {
+      "size": 163664843,
+      "sha256": "dbeddcd1c6d26e6354e935526480622989891bc46f08a14c110c4547c82e8ca8",
+      "tensor_count": 250
+    },
+    "finetuned/extra.pt": {
+      "size": 151700629,
+      "sha256": "3c38de234e1787fb43db049a6dd1bbfdeab1d3abc98f3230540949a8450b5eb4",
+      "tensor_count": 245
+    },
+    "finetuned/medium_ecg_imputation.pt": {
+      "size": 88608669,
+      "sha256": "608992c969f094bb961116e20e9687906b2a66a7cf4a00cbb4726a3f535f900f",
+      "tensor_count": 145
+    },
+    "finetuned/medium_ppg_imputation.pt": {
+      "size": 88608669,
+      "sha256": "94e292894e7420ab3f248734c56f5119e6973f604729b4876a160347933a3479",
+      "tensor_count": 145
+    },
+    "finetuned/medium_ppg_to_abp.pt": {
+      "size": 88608669,
+      "sha256": "5630334ca22f94e3b54d62f5ee93b7c46d1d2f9329f00b2bbcaf0a7b94addc6e",
+      "tensor_count": 145
+    },
+    "finetuned/medium_ppg_to_ecg.pt": {
+      "size": 88608669,
+      "sha256": "a0e67dd21c844c3a2d97f387c2edb0f6aa110f94f73fd20ceb0ae11653f97ee4",
+      "tensor_count": 145
+    }
+  },
+  "models": {
+    "large": {
+      "codec": "cardiocodec/large.pt",
+      "lm": "cardiolm/large.pt",
+      "window_seconds": 10
+    },
+    "medium": {
+      "codec": "cardiocodec/medium.pt",
+      "lm": "cardiolm/medium.pt",
+      "window_seconds": 4
+    },
+    "small": {
+      "codec": "cardiocodec/small.pt",
+      "lm": "cardiolm/small.pt",
+      "window_seconds": 4
+    },
+    "12lead": {
+      "codec": "cardiocodec/large.pt",
+      "lm": "finetuned/12lead.pt",
+      "window_seconds": 10
+    },
+    "extra": {
+      "codec": "cardiocodec/large.pt",
+      "lm": "finetuned/extra.pt",
+      "window_seconds": 10
+    },
+    "medium_ecg_imputation": {
+      "codec": "cardiocodec/medium.pt",
+      "lm": "finetuned/medium_ecg_imputation.pt",
+      "window_seconds": 4
+    },
+    "medium_ppg_imputation": {
+      "codec": "cardiocodec/medium.pt",
+      "lm": "finetuned/medium_ppg_imputation.pt",
+      "window_seconds": 4
+    },
+    "medium_ppg_to_abp": {
+      "codec": "cardiocodec/medium.pt",
+      "lm": "finetuned/medium_ppg_to_abp.pt",
+      "window_seconds": 4
+    },
+    "medium_ppg_to_ecg": {
+      "codec": "cardiocodec/medium.pt",
+      "lm": "finetuned/medium_ppg_to_ecg.pt",
+      "window_seconds": 4
+    }
+  }
+}

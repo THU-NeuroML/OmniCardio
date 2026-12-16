@@ -1,0 +1,19 @@
+exp_name: eval_codec_medium
+codec_checkpoint: checkpoints/cardiocodec/medium.pt
+data:
+  format: npy
+  signal_path: data/cuffless4s/Final_sig_combined.npy
+  split_path: data/cuffless4s/split.npz
+  signal_length: 500
+  sampling_rate_hz: 125
+  split_key: test_indices
+evaluation:
+  device: cuda
+  batch_size: 64
+  num_workers: 4
+  seed: 42
+  max_samples: null
+  log_every_batches: 100
+  distributed_timeout_minutes: 30
+output:
+  dir: runs/medium/eval_codec

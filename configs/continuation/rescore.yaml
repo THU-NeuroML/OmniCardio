@@ -1,0 +1,6 @@
+predictions_dir: runs/extra/eval_lm
+evaluation:
+  max_shift_samples: 0
+  protocol: generation
+output:
+  dir: runs/extra/rescore

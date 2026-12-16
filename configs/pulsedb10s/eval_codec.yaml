@@ -1,0 +1,19 @@
+exp_name: eval_codec_large
+codec_checkpoint: checkpoints/cardiocodec/large.pt
+data:
+  format: sharded
+  parts_path: data/pulsedb10s
+  split_path: data/pulsedb10s/dataset_shards_BP_minmax.npz
+  signal_length: 1250
+  sampling_rate_hz: 125
+  split_key: test_indices
+evaluation:
+  device: cuda
+  batch_size: 64
+  num_workers: 4
+  seed: 42
+  max_samples: 20000
+  log_every_batches: 100
+  distributed_timeout_minutes: 30
+output:
+  dir: runs/large/eval_codec

@@ -1,0 +1,12 @@
+training:
+  epochs: 30
+  global_batch: 512
+  micro_batch: 64
+  seed: 42
+  backbone_lr: 1.0e-4
+  new_module_lr: 5.0e-4
+  weight_decay: 1.0e-5
+  use_bf16: true
+  early_stop_patience: 10
+validation:
+  ce_batch_size: 64

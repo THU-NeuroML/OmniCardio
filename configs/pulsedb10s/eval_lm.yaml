@@ -1,0 +1,33 @@
+exp_name: eval_lm_large
+lm_checkpoint: checkpoints/cardiolm/large.pt
+codec_checkpoint: checkpoints/cardiocodec/large.pt
+data:
+  format: sharded
+  parts_path: data/pulsedb10s
+  split_path: data/pulsedb10s/dataset_shards_BP_minmax.npz
+  signal_length: 1250
+  sampling_rate_hz: 125
+  split_key: test_indices
+tasks:
+  denoise_snr_db: 15.0
+  impute_fraction: 0.3
+  impute_fill: -1.0
+evaluation:
+  condition_counts:
+  - 1
+  - 2
+  - 3
+  device: cuda
+  batch_size: 32
+  num_workers: 4
+  seed: 42
+  max_shift_samples: 10
+  max_samples: 20000
+  log_every_batches: 10
+  distributed_timeout_minutes: 120
+  decoding: greedy
+  protocol: generation
+  random_subset: true
+  sort_before_sampling: true
+output:
+  dir: runs/large/eval_lm
