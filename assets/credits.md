@@ -1,0 +1,3 @@
+# Animation credits
+
+Heart animation adapted from <a href="https://doi.org/10.48539/HBM373.VSTV.568">Heart</a> by Kristen Browne and <a href="https://doi.org/10.48539/HBM686.LBDQ.998">Blood Vasculature</a> by Kristen Browne and Heidi Schlehlein, HuBMAP Human Reference Atlas, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We cropped, combined, recolored and animated the geometry as particles.
